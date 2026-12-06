@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RENOVA STORE - San Juan | Tecnología que inspira</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0618;color:#fff;font-family:system-ui,Arial;padding-bottom:80px}
+a{color:#fff}
+.top{position:sticky;top:0;z-index:60;background:#0a0714;border-bottom:2px solid #ffd500;padding:10px 14px}
+.topin{max-width:1000px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}.logo span{color:#ffd500}.sub{font-size:9px;letter-spacing:3px;color:#ff9ee8}
+.iconbtn{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;padding:6px}
+.hero{max-width:1000px;margin:12px auto;padding:0 12px}
+.heroCard{border:2px solid #ffd500;border-radius:24px;overflow:hidden;padding:22px;background:linear-gradient(135deg,#1a0b3a 0%,#5b21b6 35%,#ff4ecb 70%,#ffd500 100%)}
+.heroCard h1{font-size:34px;line-height:1.05;margin:0;font-style:italic}.heroCard h1 i{color:#ffd500}
+.heroCard p{color:#fff;font-size:14px;max-width:90%}
+.cta{display:inline-block;margin-top:8px;background:#ffd500;color:#111;text-decoration:none;border-radius:30px;padding:12px 18px;font-weight:900}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0;background:#fff;border-radius:18px;padding:12px 6px;color:#111;text-align:center;font-size:11px;font-weight:700}
+.badges b{display:block;font-size:18px}
+.wrap{max-width:1000px;margin:auto;padding:0 14px}
+.search{width:100%;padding:14px 16px;border-radius:999px;border:2px solid #ff4ecb;background:#fff;color:#111;font-size:16px;outline:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.filters button{padding:9px 14px;border-radius:999px;border:2px solid #ffd500;background:#1a1430;color:#fff;cursor:pointer;font-weight:700}.filters button.active{background:#ffd500;color:#111}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;color:#111;border:3px solid #ffd500;border-radius:22px;padding:14px;position:relative;overflow:hidden}
+.card .photo{height:120px;border-radius:16px;background:linear-gradient(135deg,#e0c3ff,#ffd6ec,#fff3a6);display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden}
+.card .photo img{width:100%;height:100%;object-fit:cover}
+.card h3{margin:10px 0 4px;font-size:16px;line-height:1.2}.card p{color:#444;font-size:13px;margin:0;min-height:36px}
+.price{font-size:22px;font-weight:900;margin:8px 0 2px}.whole{font-size:13px;color:#7c3aed;font-weight:800}.stock{font-size:12px;font-weight:800;color:#111;background:#ffd500;display:inline-block;padding:4px 8px;border-radius:999px;margin:6px 0}
+.btn{display:block;text-align:center;padding:12px;border-radius:999px;text-decoration:none;font-weight:800;margin-top:8px;font-size:14px}
+.btn-wa{background:#111;color:#fff}.btn-cart{background:linear-gradient(90deg,#a855f7,#ff4ecb);color:#fff;border:none;width:100%;cursor:pointer;padding:12px;border-radius:999px;font-weight:900}
+.section{margin:26px 0}.section h2{font-size:24px;margin:0 0 4px}.section p{color:#d8c8ff;margin:0 0 12px}
+.offer{border-color:#ff4ecb;background:#fff7fd}
+.cartFab{position:fixed;right:14px;bottom:86px;background:#ffd500;color:#111;border:none;padding:14px 18px;border-radius:999px;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:50}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center;z-index:100}.modal.open{display:flex}.box{background:#fff;color:#111;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px;max-height:92vh;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;background:#f3e8ff;border-radius:16px;padding:10px;margin:8px 0}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #999;background:#fff;cursor:pointer}
+input,select{width:100%;padding:12px;border:2px solid #ddd;border-radius:12px;margin:6px 0;font-size:15px}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:90;display:grid;grid-template-columns:repeat(4,1fr);background:#0a0714;border-top:2px solid #ffd500;padding:8px 4px 10px}
+.bottom button,.bottom a{background:none;border:0;color:#fff;cursor:pointer;font-weight:800;font-size:12px;padding:8px 2px;text-align:center;text-decoration:none}
+.bottom span{display:block;font-size:22px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gal img{width:100%;height:90px;object-fit:cover;border-radius:12px}
+</style></head><body>
+<div class="top"><div class="topin"><div><div class="logo">RENOVA <span>STORE</span></div><div class="sub">TECNOLOGÍA QUE INSPIRA • SAN JUAN • 24 HS</div></div>
+<div><button class="iconbtn" onclick="openAdmin()" title="Admin">⋮</button><button class="iconbtn" onclick="openCart()">🛒</button></div></div></div>
+
+<div class="hero"><div class="heroCard"><h1>Tecnología que <i>inspira</i></h1><p>Parlantes, auriculares, cargadores y más. En San Juan, con atención directa por WhatsApp. Efectivo y transferencia.</p><a class="cta" href="https://api.whatsapp.com/send?phone=542646226117&text=Hola%20RENOVA%20STORE%2C%20quiero%20comprar" target="_blank">Comprar por WhatsApp →</a></div>
+<div class="badges"><div><b>🚚</b>Envíos<br>San Juan</div><div><b>💳</b>Efectivo /<br>Transferencia</div><div><b>⚡</b>Atención<br>24 hs</div><div><b>💬</b>WhatsApp<br>directo</div></div></div>
+
+<div class="wrap">
+<input id="q" class="search" placeholder="Buscar... ej: JBL, cargador, funda">
+<div class="filters" id="filters"></div>
+<div class="section"><h2>🛍️ Todos los productos</h2><p>Si llevás 2 o más del mismo producto, se aplica el precio por mayor automáticamente.</p><div class="grid" id="grid"></div></div>
+
+<div class="section" id="ofertas"><h2>🔥 Ofertas - Sección especial</h2><p>Combos y ofertas. No están mezclados con el resto, están acá.</p><div class="grid" id="offers"></div></div>
+
+<div class="section"><h2>📸 Galería RENOVA</h2><p>Fotos reales de los productos. Si sos Nico, agregalas desde el panel ⋮ de arriba.</p><div class="gal" id="galeria"></div><p style="font-size:13px;color:#d8c8ff">Instagram: @renovast0re • WhatsApp: +54 264-622-6117 • Solo San Juan</p></div>
+</div>
+
+<button class="cartFab" onclick="openCart()">🛒 Carrito (<span id="count">0</span>)</button>
+
+<div class="modal" id="cartModal"><div class="box"><h2>Tu carrito</h2><div id="items"></div><div id="total" style="font-weight:900;font-size:20px;margin:12px 0"></div><a id="checkout" class="btn btn-wa" href="#" target="_blank">Finalizar pedido por WhatsApp</a><p style="text-align:center;color:#666;font-size:13px">Tu pedido ya va escrito, solo falta enviar.</p><button class="btn-cart" style="background:#111" onclick="closeCart()">Seguir comprando</button></div></div>
+
+<div class="modal" id="adminModal"><div class="box"><h2>Panel de Administración</h2><p style="font-size:13px;color:#666">Solo vos, Nico. Acá agregás fotos de galería desde tu celu. Las fotos quedan guardadas en este navegador.</p>
+<label><b>Agregar fotos desde galería</b><input type="file" id="fotoInput" accept="image/*" multiple></label>
+<button class="btn-cart" onclick="guardarFotos()">Agregar fotos a la galería</button>
+<div id="adminGal" class="gal" style="margin-top:12px"></div>
+<p style="font-size:13px;color:#666">Para cambiar precios o stock, decímelo y te actualizo el archivo index.html para subir de nuevo a GitHub.</p>
+<button class="btn-cart" style="background:#111" onclick="closeAdmin()">Volver a la tienda</button></div></div>
+
+<div class="bottom">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>Inicio</button>
+<button onclick="document.getElementById('ofertas').scrollIntoView({behavior:'smooth'})"><span>🔥</span>Ofertas</button>
+<button onclick="openCart()"><span>🛒</span>Carrito (<span id="count2">0</span>)</button>
+<a href="https://api.whatsapp.com/send?phone=542646226117&text=Hola%20RENOVA%20STORE" target="_blank"><span>💬</span>WhatsApp</a>
+</div>
+
+<script>
+const WA="542646226117";
+const products=[
+{id:"go4rgb",name:"JBL GO4 RGB",cat:"Parlantes",retail:19000,whole:16400,stock:1,emoji:"🔊",desc:"Parlante con luces RGB en el borde. Sonido potente y compacto."},
+{id:"go5",name:"JBL GO5",cat:"Parlantes",retail:24500,whole:16500,stock:1,emoji:"🔊",desc:"Parlante compacto JBL GO5, ideal para llevar a todos lados."},
+{id:"go4",name:"JBL GO4",cat:"Parlantes",retail:17900,whole:16800,stock:2,emoji:"🔊",desc:"Parlante compacto JBL GO4."},
+{id:"grip",name:"JBL Grip",cat:"Parlantes",retail:55000,whole:43000,stock:3,emoji:"🔊",desc:"Parlante JBL Grip, sonido potente."},
+{id:"m90",name:"Auricular M90 Pro",cat:"Auriculares",retail:8000,whole:8300,stock:2,emoji:"🎧",desc:"Auriculares inalámbricos M90 Pro con estuche."},
+{id:"airpods",name:"AirPods Pro 2",cat:"Auriculares",retail:18900,whole:14950,stock:2,emoji:"🎧",desc:"AirPods Pro 2."},
+{id:"carg20",name:"Cargador 20W Tipo C",cat:"Cargadores y Cables",retail:6000,whole:4950,stock:1,emoji:"⚡",desc:"Cargador 20W carga rápida Tipo C."},
+{id:"combo45",name:"Cable + Cargador 45W Samsung",cat:"Cargadores y Cables",retail:9900,whole:7300,stock:1,emoji:"🔌",desc:"Combo cable + cargador 45W Samsung."},
+{id:"cable1m",name:"Cable USB Tipo C 1m",cat:"Cargadores y Cables",retail:4200,whole:3100,stock:2,emoji:"🔌",desc:"Cable USB Tipo C 1 metro."},
+{id:"battery",name:"Battery Pack",cat:"Batería",retail:16200,whole:15500,stock:2,emoji:"🔋",desc:"Battery Pack portátil para cargar en cualquier lado."},
+{id:"fundas",name:"Fundas",cat:"Fundas y Vidrios",retail:4100,whole:2700,stock:24,emoji:"📱",desc:"Fundas. Modelos: 14 Pro, 13/14, 11, 13 Pro Max, 15 Pro Max, 12/12 Pro, 17 Pro Max, 16, 14 Pro Max. Varios colores."},
+{id:"vidrios",name:"Vidrios Templados",cat:"Fundas y Vidrios",retail:3400,whole:1500,stock:50,emoji:"🛡️",desc:"Vidrios templados. Modelos: XR/11, 13, 13 Pro, 14, 16E."},
+];
+const offers=[
+{id:"oferta1",name:"Cargador 20W + Cable",cat:"Ofertas",retail:8000,whole:8000,stock:99,emoji:"⚡",desc:"Combo Cargador 20W + Cable."},
+{id:"oferta2",name:"2 Fundas + 2 Vidrios",cat:"Ofertas",retail:8400,whole:8400,stock:99,emoji:"📱",desc:"2 Fundas + 2 Vidrios templados."},
+];
+let cart={}, filter="Todos", query="";
+const cats=["Todos","Parlantes","Auriculares","Cargadores y Cables","Fundas y Vidrios","Batería","Ofertas"];
+function fmt(n){return "$"+n.toLocaleString("es-AR")}
+function waLink(m){return "https://api.whatsapp.com/send?phone="+WA+"&text="+encodeURIComponent(m)}
+function unitPrice(p,qty){return qty>=2 ? p.whole : p.retail}
+function card(p){return `<div class="card ${p.cat==="Ofertas"?"offer":""}"><div class="photo">${p.emoji}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="price">${fmt(p.retail)}</div><div class="whole">Por mayor (2+ del mismo): ${fmt(p.whole)}</div><span class="stock">Stock: ${p.stock}</span><a class="btn btn-wa" href="${waLink("Hola RENOVA STORE, quiero comprar: "+p.name+" - "+fmt(p.retail))}" target="_blank">Comprar por WhatsApp</a><button class="btn-cart" onclick="add('${p.id}')">Agregar al carrito</button></div>`}
+function renderFilters(){document.getElementById("filters").innerHTML=cats.map(c=>`<button class="${c===filter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join("")}
+function setFilter(c){filter=c;render(); if(c==="Ofertas") document.getElementById("ofertas").scrollIntoView({behavior:"smooth"})}
+function render(){
+ renderFilters();
+ const q=query.toLowerCase();
+ const list=products.filter(p=>(filter==="Todos"||p.cat===filter||filter==="Ofertas"&&false)&&p.name.toLowerCase().includes(q));
+ document.getElementById("grid").innerHTML=list.map(card).join("")||"<p>No hay productos con ese filtro.</p>";
+ document.getElementById("offers").innerHTML=offers.map(card).join("");
+ const totalQty=Object.values(cart).reduce((a,b)=>a+b,0);
+ document.getElementById("count").textContent=totalQty; document.getElementById("count2").textContent=totalQty;
+ renderGaleria();
+}
+function add(id){cart[id]=(cart[id]||0)+1;render(); alert("Agregado ✅")}
+function openCart(){
+ const items=document.getElementById("items"); let total=0, lines=[];
+ items.innerHTML="";
+ for(const id in cart){const p=[...products,...offers].find(x=>x.id===id); const qty=cart[id]; const unit=unitPrice(p,qty); const sub=unit*qty; total+=sub; lines.push(qty+"x "+p.name+" ("+fmt(unit)+" c/u) = "+fmt(sub));
+ items.innerHTML+=`<div class="row"><div style="flex:1"><b>${p.name}</b><br>${fmt(unit)} x ${qty} = <b>${fmt(sub)}</b>${qty>=2?"<br><small>Precio mayor aplicado</small>":""}</div><div class="qty"><button onclick="chg('${id}',-1)">-</button> ${qty} <button onclick="chg('${id}',1)">+</button></div><button onclick="del('${id}')">Quitar</button></div>`;}
+ if(lines.length===0) items.innerHTML="<p>Tu carrito está vacío.</p>";
+ document.getElementById("total").textContent="Total: "+fmt(total);
+ document.getElementById("checkout").href=waLink("Hola RENOVA STORE, quiero comprar:\n"+lines.join("\n")+"\nTotal: "+fmt(total)+" - San Juan");
+ document.getElementById("cartModal").classList.add("open");
+}
+function closeCart(){document.getElementById("cartModal").classList.remove("open")}
+function chg(id,d){cart[id]+=d; if(cart[id]<=0) delete cart[id]; render(); openCart();}
+function del(id){delete cart[id]; render(); openCart();}
+function openAdmin(){document.getElementById("adminModal").classList.add("open"); renderGaleria();}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("open")}
+function getFotos(){try{return JSON.parse(localStorage.getItem("renova_fotos")||"[]")}catch(e){return []}}
+function renderGaleria(){const fotos=getFotos(); const html=fotos.length?fotos.map(f=>`<img src="${f}">`).join(""):"<p style='grid-column:1/-1;color:#666;font-size:13px'>Todavía no hay fotos. Agregalas desde ⋮ > Panel.</p>"; document.getElementById("galeria").innerHTML=html; document.getElementById("adminGal").innerHTML=html;}
+async function guardarFotos(){const files=document.getElementById("fotoInput").files; if(!files.length){alert("Elegí al menos una foto de galería");return} let fotos=getFotos(); for(let f of files){const data=await new Promise(res=>{const r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(f)}); fotos.push(data);} localStorage.setItem("renova_fotos", JSON.stringify(fotos)); alert("Fotos agregadas ✅"); renderGaleria();}
+document.getElementById("q").addEventListener("input",e=>{query=e.target.value;render()});
+render();
+</script></body></html>
